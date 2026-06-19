@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Janviere &amp; Pacifique — Wedding Invitation</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Georgia', serif;
+      color: #2c2c2c;
+      background: #fff;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero img.hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+    }
+    .hero-content .eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+      opacity: 0.9;
+    }
+    .hero-content a.scroll-btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.7rem 2rem;
+      border: 1px solid rgba(255,255,255,0.7);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: background 0.3s;
+    }
+    .hero-content a.scroll-btn:hover { background: rgba(255,255,255,0.15); }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    section .label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 1.2rem;
+    }
+    section h2 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 400;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+    section h3 {
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      font-weight: 400;
+      line-height: 1.4;
+      margin-bottom: 1.2rem;
+    }
+    section p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: #444;
+      margin-bottom: 1rem;
+    }
+    section .signature {
+      margin-top: 1.5rem;
+      font-style: italic;
+      color: #666;
+    }
+
+    /* ── FIRST PARAGRAPH — soft green background ── */
+    .section-our-beginning {
+      background-color: #d4edda;   /* soft green */
+      max-width: 100%;
+      padding: 5rem 1.5rem;
+    }
+    .section-our-beginning .inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* ── PHOTO ── */
+    .photo-section {
+      padding: 0;
+      max-width: 100%;
+      margin: 0;
+    }
+    .photo-section img {
+      width: 100%;
+      max-height: 600px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-caption {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    /* ── GALLERY ── */
+    .gallery-wrap {
+      max-width: 100%;
+      padding: 5rem 1.5rem;
+      background: #fafafa;
+    }
+    .gallery-wrap .label, .gallery-wrap h2 {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 2.5rem;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-item .caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      font-style: italic;
+      font-size: 0.85rem;
+      padding: 0.6rem 1rem;
+    }
+
+    /* ── VENUE ── */
+    .venue-section {
+      background: #f9f9f6;
+      max-width: 100%;
+      padding: 5rem 1.5rem;
+    }
+    .venue-section .inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .venue-meta {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid #ccc;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: #666;
+    }
+
+    /* ── MUSIC ── */
+    .music-section audio {
+      margin-top: 1.5rem;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-section {
+      background: #2c2c2c;
+      color: #fff;
+      max-width: 100%;
+      padding: 5rem 1.5rem;
+    }
+    .countdown-section .inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .countdown-section h2 { color: #fff; }
+    .countdown-section p { color: #bbb; }
+    .countdown-timer {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2.5rem 0;
+      flex-wrap: wrap;
+    }
+    .countdown-timer .unit { text-align: center; }
+    .countdown-timer .num {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 300;
+      display: block;
+      line-height: 1;
+    }
+    .countdown-timer .lbl {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-top: 0.3rem;
+    }
+    .countdown-sep { font-size: 2.5rem; align-self: flex-start; padding-top: 0.1rem; color: #777; }
+
+    /* ── DETAILS GRID ── */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 900px;
+      margin: 3rem auto 0;
+      text-align: left;
+    }
+    .details-grid .detail h4 {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 0.6rem;
+    }
+    .details-grid .detail p { color: #ddd; font-size: 0.95rem; line-height: 1.7; }
+
+    /* ── VENUE PHOTOS ── */
+    .venue-photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+    .venue-photo-item {
+      overflow: hidden;
+      border-radius: 4px;
+      aspect-ratio: 4/3;
+    }
+    .venue-photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .venue-photo-item:hover img { transform: scale(1.05); }
+
+    @media (max-width: 600px) {
+      .venue-photos { grid-template-columns: 1fr; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      font-size: 0.8rem;
+      color: #aaa;
+      letter-spacing: 0.08em;
+      border-top: 1px solid #eee;
+    }
+    footer strong { color: #777; }
+
+    /* ── VIDEO ── */
+    .video-wrap video {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .details-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero" style="background-image: url('/image/1.jpeg'); background-size: cover; background-position: center;">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Together with their families</p>
+      <h1>Janviere &amp; Pacifique</h1>
+      <p>request the honour of your presence as they exchange vows</p>
+      <p><strong>Saturday, the 11th of July 2026</strong></p>
+      <a class="scroll-btn" href="#beginning">Begin the story</a>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-section">
+    <div class="inner">
+      <p class="label" style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:#888; margin-bottom:1rem;">Save the date</p>
+      <h2>The countdown has begun.</h2>
+      <p>We say "I do" on <strong style="color:#fff;">11 July 2026</strong></p>
+
+      <div class="countdown-timer">
+        <div class="unit"><span class="num" id="days">00</span><span class="lbl">Days</span></div>
+        <span class="countdown-sep">:</span>
+        <div class="unit"><span class="num" id="hours">00</span><span class="lbl">Hours</span></div>
+        <span class="countdown-sep">:</span>
+        <div class="unit"><span class="num" id="minutes">00</span><span class="lbl">Minutes</span></div>
+        <span class="countdown-sep">:</span>
+        <div class="unit"><span class="num" id="seconds">00</span><span class="lbl">Seconds</span></div>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail">
+          <h4>Date &amp; time</h4>
+          <p>11 July 2026<br/>Ceremony begins at 5:00 PM<br/>Reception to follow</p>
+        </div>
+        <div class="detail">
+          <h4>Venue</h4>
+          <p>Impinga Village<br/>Kk 518 st, Kicukiro, Rwanda<br/>Beautiful place ready for our special day</p>
+        </div>
+        <div class="detail">
+          <h4>We'd love to hear from you</h4>
+          <p>Janviere: +250 788 714 143<br/>Pacifique: +250 789 770 949</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIRST PARAGRAPH — soft green background -->
+  <div class="section-our-beginning" id="beginning">
+    <div class="inner">
+      <p class="label">Our beginning</p>
+      <h2>Two souls, one quiet promise, and a story still being written.</h2>
+      <p>
+        What started as a chance conversation became late-night calls, shared playlists, and a thousand small
+        decisions to keep choosing each other. We're so grateful for the people who watched it unfold —
+        and we'd love for you to be there as we make it official.
+      </p>
+      <p class="signature">— Janviere &amp; Pacifique</p>
+    </div>
+  </div>
+
+  <!-- PROPOSAL PHOTO -->
+  <div class="photo-section">
+    <img src="/image/proposal 4.jpeg" alt="The proposal" />
+    <div class="photo-caption">The moment everything changed</div>
+  </div>
+
+  <!-- PROPOSAL STORY -->
+  <section>
+    <h3>He asked. She cried. The answer was always yes.</h3>
+    <p>
+      Under a sky neither of us will forget, he got down on one knee and Janviere said yes
+      before he could even finish the sentence. It's the moment that set everything after it in motion.
+    </p>
+    <p style="color:#999; font-size:0.85rem; letter-spacing:0.1em;">July 2026 · Kigali</p>
+  </section>
+
+  <!-- CIVIL WEDDING VIDEO -->
+  <div style="max-width:100%; padding: 0 0 3rem;">
+    <div style="text-align:center; padding: 3rem 1.5rem 1.5rem;">
+      <p class="label" style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:#999; margin-bottom:1rem;">Our civil wedding</p>
+      <h2 style="font-size: clamp(1.5rem,4vw,2.2rem); font-weight:400; margin-bottom:1.5rem;">The day we made it official.</h2>
+    </div>
+    <div class="video-wrap">
+      <video controls>
+        <source src="/video/VID-civil.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <p style="text-align:center; padding: 1.5rem; color:#666; font-size:0.95rem; line-height:1.9;">
+      A small civil ceremony, just the two of us and the people closest to it — before we celebrate properly with all of you.
+    </p>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="gallery-wrap">
+    <p class="label" style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:#999; margin-bottom:0.8rem;">A glimpse of us</p>
+    <h2 style="font-size: clamp(1.5rem,4vw,2.2rem); font-weight:400; margin-bottom:2.5rem;">Little moments, gathered along the way.</h2>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="/image/2+.jpeg" alt="" />
+        <div class="caption"></div>
+      </div>
+      <div class="gallery-item">
+        <img src="/image/6.jpeg" alt="" />
+        <div class="caption"></div>
+      </div>
+      <div class="gallery-item">
+        <img src="/image/3.jpeg" alt="" />
+        <div class="caption"></div>
+      </div>
+      <div class="gallery-item">
+        <img src="/image/proposal 3.jpeg" alt="" />
+        <div class="caption"></div>
+      </div>
+      <div class="gallery-item">
+        <img src="/image/save the date.jpeg" alt="" />
+        <div class="caption"></div>
+      </div>
+      <div class="gallery-item">
+        <img src="/image/invitation.jpeg" alt="" />
+        <div class="caption"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VENUE -->
+  <div class="venue-section">
+    <div class="inner">
+      <p class="label" style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:#999; margin-bottom:1rem;">Where it will happen</p>
+      <h3>A day of tradition, joy, and celebration at Impinga Village.</h3>
+      <p>
+        Our traditional wedding ceremony, <em>Gusaba</em>, will take place at Impinga Village,
+        where our families and friends will gather to celebrate our love and the beginning of our journey together.
+      </p>
+      <p>
+        As the sun begins to set, we'll continue the celebration with a joyful reception filled with music,
+        laughter, heartfelt toasts, and dancing — creating memories we'll cherish forever with the people we love most.
+      </p>
+      <div class="venue-meta">Impinga Village · Gusaba at 9:00 AM · Reception at 5:00 PM</div>
+
+      <!-- Venue photos -->
+      <div class="venue-photos">
+        <div class="venue-photo-item">
+          <img src="/image/gusaba.jpg" alt="Impinga Village" />
+        </div>
+        
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSIC -->
+  <section class="music-section">
+    <p class="label">Our song</p>
+    <h3>Press play and feel our love story.</h3>
+    <p>The melody that brought our hearts together and will follow us forever.</p>
+    <p style="font-style:italic; color:#888; margin-bottom:0.5rem;">igitego — Andy BUMUNTU</p>
+    <audio controls>
+      <source src="/audio/Andy BUMUNTU - IGITEGO [ Official Video ].mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Janviere &amp; Pacifique</p>
+    <p style="margin-top:0.4rem;">11 · 7 · 2026 — with gratitude for the love that brought us here</p>
+    <p style="margin-top:1rem;">Made by <strong>UMWARI YVETTE</strong></p>
+  </footer>
+
+  <script>
+    const weddingDate = new Date('2026-07-11T17:00:00');
+    function tick() {
+      const now = new Date();
+      const diff = weddingDate - now;
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('days').textContent    = String(d).padStart(2,'0');
+      document.getElementById('hours').textContent   = String(h).padStart(2,'0');
+      document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+      document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+
+</body>
+</html>
